@@ -165,9 +165,19 @@ export function ProjectsSection() {
                       href={project.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-low border border-outline-variant text-primary text-sm font-medium hover:bg-surface-container transition-colors"
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
+                        !project.liveUrl
+                          ? "bg-primary text-on-primary hover:bg-on-primary-fixed-variant"
+                          : "bg-surface-container-low border border-outline-variant text-primary hover:bg-surface-container"
+                      }`}
                     >
                       <span>{t(ui.sections.githubRepo)}</span>
+                      {!project.liveUrl && (
+                        <ArrowUpRight
+                          className="w-4 h-4"
+                          aria-hidden="true"
+                        />
+                      )}
                     </a>
                   ) : null}
                 </div>
