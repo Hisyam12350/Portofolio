@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,8 +13,12 @@ interface ErrorClientProps {
 }
 
 export function ErrorClient({ message, onRetry }: ErrorClientProps) {
-  const { t } = useLanguage();
-  const { ui } = portfolioData;
+  const { lang, t } = useLanguage();
+  const { profile, ui } = portfolioData;
+
+  useEffect(() => {
+    document.title = `${ui.errorPageTitle[lang]} — ${profile.name}`;
+  }, [lang, profile.name, ui.errorPageTitle]);
 
   return (
     <section className="py-20 lg:py-28 max-w-2xl mx-auto text-center space-y-6">

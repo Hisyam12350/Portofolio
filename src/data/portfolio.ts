@@ -215,7 +215,7 @@ export const portfolioData: PortfolioData = {
         id: "Ekosistem 3 repositori (Web Dashboard, Mobile Pelaporan, REST API Express + MySQL)",
         en: "3-repository ecosystem (Web Dashboard, Mobile Reporting App, Express + MySQL REST API)",
       },
-      image: "/images/project-lapor.jpg",
+      image: "/images/project-lapor.webp",
       imageAlt: {
         id: "Pratinjau antarmuka sistem pelaporan pengaduan masyarakat LAPOR!",
         en: "Interface preview of LAPOR! public complaint reporting platform",

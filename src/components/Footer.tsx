@@ -38,7 +38,16 @@ export function Footer() {
           </a>
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => {
+              // Hormati preferensi reduced-motion: matikan animasi scroll.
+              const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+              ).matches;
+              window.scrollTo({
+                top: 0,
+                behavior: reduceMotion ? "auto" : "smooth",
+              });
+            }}
             className="font-mono-tech text-xs text-primary hover:underline underline-offset-4 cursor-pointer"
           >
             {t(ui.sections.footerTop)}
