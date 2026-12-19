@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
 import type { ArticleItem } from "@/types/portfolio";
@@ -19,9 +20,10 @@ export function ArticleDetailClient({ article }: { article: ArticleItem }) {
       <div className="space-y-4">
         <Link
           href="/tulisan"
-          className="inline-block font-mono-tech text-xs text-primary hover:underline underline-offset-4"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-primary text-xs font-medium hover:bg-surface-container transition-colors w-fit"
         >
-          {t(ui.sections.backToWriting)}
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{t(ui.sections.backToWriting)}</span>
         </Link>
 
         <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs text-tertiary">
@@ -78,9 +80,10 @@ export function ArticleDetailClient({ article }: { article: ArticleItem }) {
       <div className="pt-8 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/tulisan"
-          className="font-mono-tech text-xs text-primary hover:underline underline-offset-4"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-primary text-xs font-medium hover:bg-surface-container transition-colors"
         >
-          {t(ui.sections.backToWriting)}
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{t(ui.sections.backToWriting)}</span>
         </Link>
         <Link
           href="/#kontak"

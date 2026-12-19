@@ -37,7 +37,7 @@ function ProjectVisual({
             alt={t(active.alt)}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className={activeIndex === 0 ? "object-cover" : "object-contain p-3"}
+            className="object-contain p-3"
           />
         </div>
       </div>

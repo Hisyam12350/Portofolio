@@ -585,8 +585,8 @@ export const portfolioData: PortfolioData = {
       allCategories: { id: "Semua", en: "All" },
       backToHome: { id: "← Kembali ke Beranda", en: "← Back to Home" },
       backToWriting: {
-        id: "← Kembali ke Daftar Tulisan",
-        en: "← Back to All Articles",
+        id: "Kembali ke Daftar Tulisan",
+        en: "Back to All Articles",
       },
       contactEyebrow: { id: "06 / KOLABORASI", en: "06 / COLLABORATION" },
       contactTitle: {
