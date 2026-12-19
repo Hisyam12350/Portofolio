@@ -125,6 +125,13 @@ export interface PortfolioData {
     notFoundDesc: LocalizedText;
     notFoundBackHome: LocalizedText;
     notFoundViewArticles: LocalizedText;
+    errorPageTitle: LocalizedText;
+    errorEyebrow: LocalizedText;
+    errorTitle: LocalizedText;
+    errorDesc: LocalizedText;
+    errorRetry: LocalizedText;
+    errorBackHome: LocalizedText;
+    loadingLabel: LocalizedText;
     heroCtaProjects: LocalizedText;
     heroCtaContact: LocalizedText;
     heroRoleLabel: LocalizedText;

@@ -146,14 +146,14 @@ export const portfolioData: PortfolioData = {
         id: "Ekosistem 3 repositori (Backoffice & QR Scanner, Mobile Customer, REST API) dengan dokumentasi README lengkap",
         en: "3-repository ecosystem (Backoffice & QR Scanner, Customer Mobile App, REST API) with complete README documentation",
       },
-      image: "/images/project-ovation.png",
+      image: "/images/project-ovation.webp",
       imageAlt: {
         id: "Dashboard backoffice Ovation yang menampilkan peran Admin/SuperAdmin, status refund, dan menu Gate Check-In",
         en: "Ovation backoffice dashboard showing Admin/SuperAdmin roles, refund status, and Gate Check-In menu",
       },
       additionalImages: [
         {
-          src: "/images/project-ovation-mobile.png",
+          src: "/images/project-ovation-mobile.webp",
           alt: {
             id: "Aplikasi mobile customer Ovation dengan daftar konser di Bandung dan kartu promosi konser",
             en: "Ovation customer mobile app showing concerts in Bandung and a featured concert card",
@@ -215,7 +215,7 @@ export const portfolioData: PortfolioData = {
         id: "Ekosistem 3 repositori (Web Dashboard, Mobile Pelaporan, REST API Express + MySQL)",
         en: "3-repository ecosystem (Web Dashboard, Mobile Reporting App, Express + MySQL REST API)",
       },
-      image: "/images/project-tracksync.jpg",
+      image: "/images/project-lapor.jpg",
       imageAlt: {
         id: "Pratinjau antarmuka sistem pelaporan pengaduan masyarakat LAPOR!",
         en: "Interface preview of LAPOR! public complaint reporting platform",
@@ -263,7 +263,7 @@ export const portfolioData: PortfolioData = {
         id: "Website produksi aktif untuk pemain Java & Bedrock (play.valoriasmp.my.id)",
         en: "Live production storefront for Java & Bedrock players (play.valoriasmp.my.id)",
       },
-      image: "/images/project-valoria.png",
+      image: "/images/project-valoria.webp",
       imageAlt: {
         id: "Beranda website Valoria SMP yang menampilkan status server online untuk edisi Java dan Bedrock",
         en: "Valoria SMP homepage showing online server status for Java and Bedrock editions",
@@ -310,7 +310,7 @@ export const portfolioData: PortfolioData = {
         id: "Aplikasi full-stack Next.js + MySQL dilengkapi skema SQL dan dokumentasi alur peminjaman",
         en: "Full-stack Next.js + MySQL web app with SQL schema and borrowing workflow documentation",
       },
-      image: "/images/project-lif-pas.png",
+      image: "/images/project-lif-pas.webp",
       imageAlt: {
         id: "Beranda aplikasi Lif-Pas dengan katalog kategori sarana prasarana sekolah",
         en: "Lif-Pas home screen with school equipment categories",
@@ -506,6 +506,19 @@ export const portfolioData: PortfolioData = {
     },
     notFoundBackHome: { id: "Kembali ke Beranda", en: "Back to Home" },
     notFoundViewArticles: { id: "Lihat Tulisan", en: "Browse Articles" },
+    errorPageTitle: { id: "Terjadi Kesalahan", en: "Something Went Wrong" },
+    errorEyebrow: { id: "TERJADI KESALAHAN", en: "SOMETHING WENT WRONG" },
+    errorTitle: {
+      id: "Terjadi kesalahan tak terduga.",
+      en: "An unexpected error occurred.",
+    },
+    errorDesc: {
+      id: "Halaman ini mengalami masalah saat dimuat. Silakan coba lagi atau kembali ke beranda.",
+      en: "This page ran into a problem while loading. Please try again or head back home.",
+    },
+    errorRetry: { id: "Coba Lagi", en: "Try Again" },
+    errorBackHome: { id: "Kembali ke Beranda", en: "Back to Home" },
+    loadingLabel: { id: "Memuat halaman…", en: "Loading page…" },
     heroCtaProjects: { id: "Lihat Proyek", en: "View Projects" },
     heroCtaContact: { id: "Kontak", en: "Contact" },
     heroRoleLabel: { id: "PERAN & FOKUS", en: "ROLE & FOCUS" },
