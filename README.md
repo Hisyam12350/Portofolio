@@ -32,8 +32,17 @@ Buka [http://localhost:3000](http://localhost:3000) di browser.
 - **Profil, Proyek, Tech Stack, Pengalaman & Kontak:** `src/data/portfolio.ts`
 - **Artikel Teknis:** `src/data/articles.ts`
 - **File CV PDF:** `public/cv.pdf`
-- **Aset Gambar:** `public/images/`
+- **Aset Gambar:** `public/images/` — screenshot proyek disimpan sebagai **WebP** (kualitas ±82) agar ringan di produksi. Screenshot baru dikonversi dulu sebelum di-commit, misalnya: `sharp(input.png).webp({ quality: 82 }).toFile("public/images/nama.webp")`; `next/image` kemudian mengoptimalkannya lagi saat runtime.
 - **Konfigurasi Produksi:** salin `.env.example` menjadi `.env.local` dan isi `FORMSPREE_ENDPOINT` agar form kontak benar-benar mengirim pesan. `NEXT_PUBLIC_SITE_URL` opsional—jika kosong, Vercel memakai `VERCEL_URL` otomatis; isi dengan domain permanen setelah tersedia.
+
+## Deploy ke Vercel
+
+1. Repo sudah di GitHub — setiap push/PR ke `main` otomatis diverifikasi CI (typecheck, lint, test, build).
+2. Import repo ini ke [Vercel](https://vercel.com); framework terdeteksi otomatis sebagai Next.js.
+3. **Wajib:** tambahkan environment variables di **Settings → Environment Variables**:
+   - `FORMSPREE_ENDPOINT` — `.env.local` masuk `.gitignore` sehingga **tidak ikut ter-deploy**; tanpa variabel ini form kontak produksi menampilkan pesan "belum terhubung".
+   - `NEXT_PUBLIC_SITE_URL` — isi setelah domain kustom tersedia (mis. `https://domain-anda.com`) agar sitemap, canonical, dan OG image memakai URL yang stabil.
+4. Setelah deploy, verifikasi cepat: kirim tes form kontak (cek inbox Formspree), toggle ID/EN lalu reload (bahasa harus bertahan tanpa flash), dan pastikan seluruh screenshot proyek tampil.
 
 ## Verifikasi & Build Produksi
 
