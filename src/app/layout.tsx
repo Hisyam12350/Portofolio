@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Merriweather_Sans, Geist, IBM_Plex_Mono } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
 import { getSiteUrl } from "@/lib/site-url";
+import { LANGUAGE_COOKIE, resolveLocale } from "@/lib/language";
 import "./globals.css";
 
 const merriweatherSans = Merriweather_Sans({
@@ -66,14 +68,21 @@ const personJsonLd = {
   ),
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Baca preferensi bahasa dari cookie agar server merender bahasa yang
+  // benar sejak awal (tanpa flash konten saat reload).
+  const cookieStore = await cookies();
+  const initialLang = resolveLocale(
+    cookieStore.get(LANGUAGE_COOKIE)?.value
+  );
+
   return (
     <html
-      lang="id"
+      lang={initialLang}
       className={`${merriweatherSans.variable} ${geistSans.variable} ${ibmPlexMono.variable} scroll-smooth`}
     >
       <body className="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
@@ -83,7 +92,9 @@ export default function RootLayout({
             __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider initialLang={initialLang}>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

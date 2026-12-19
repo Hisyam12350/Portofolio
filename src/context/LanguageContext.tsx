@@ -3,11 +3,14 @@
 import {
   createContext,
   useContext,
-  useEffect,
   useState,
   type ReactNode,
 } from "react";
 import type { Locale, LocalizedText } from "@/types/portfolio";
+import {
+  LANGUAGE_COOKIE,
+  LANGUAGE_COOKIE_MAX_AGE_SECONDS,
+} from "@/lib/language";
 
 interface LanguageContextValue {
   lang: Locale;
@@ -19,31 +22,36 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(
   undefined
 );
 
-const STORAGE_KEY = "portfolio-lang";
+/**
+ * Preferensi bahasa disimpan di cookie (bukan hanya localStorage) agar
+ * server bisa merender bahasa yang benar sejak awal — tidak ada flash
+ * konten saat reload. Cookie dibaca di RootLayout dan diteruskan
+ * sebagai initialLang agar konsisten antara server dan klien.
+ */
+function writeLanguageCookie(lang: Locale) {
+  try {
+    document.cookie = `${LANGUAGE_COOKIE}=${lang}; path=/; max-age=${LANGUAGE_COOKIE_MAX_AGE_SECONDS}; samesite=lax`;
+  } catch {
+    // Abaikan kegagalan akses cookie (env terbatas / mode privat)
+  }
+}
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Locale>("id");
+interface LanguageProviderProps {
+  children: ReactNode;
+  /** Bahasa hasil pembacaan cookie di server; default ID. */
+  initialLang?: Locale;
+}
 
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "id" || saved === "en") {
-        setLangState(saved);
-        document.documentElement.lang = saved;
-      }
-    } catch {
-      // Ignore storage access errors in restricted environments
-    }
-  }, []);
+export function LanguageProvider({
+  children,
+  initialLang = "id",
+}: LanguageProviderProps) {
+  const [lang, setLangState] = useState<Locale>(initialLang);
 
   const setLang = (nextLang: Locale) => {
     setLangState(nextLang);
     document.documentElement.lang = nextLang;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, nextLang);
-    } catch {
-      // Ignore storage write errors
-    }
+    writeLanguageCookie(nextLang);
   };
 
   const t = (text: LocalizedText | string): string => {

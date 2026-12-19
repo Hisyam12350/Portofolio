@@ -12,10 +12,11 @@ Website portofolio Full-Stack Developer milik **Muhammad Hisyam Alif** (Depok), 
 ## Fitur Utama
 
 - **Desain Editorial Magazine (Terra):** Palet warna hangat (`#faf6f0`, `#4a7c59`, `#705c30`), tata letak studi kasus zig-zag responsif, dan matriks tech stack terkurasi tanpa skill bar persentase.
-- **Bilingual (`ID | EN`):** Toggle bahasa di navbar dengan penyimpanan `localStorage`, sinkronisasi `document.title`, serta dukungan multi-repo & optional Live Demo pada kartu proyek.
+- **Bilingual (`ID | EN`):** Toggle bahasa di navbar dengan penyimpanan cookie (1 tahun) yang dibaca server saat render — bahasa yang benar ter-render sejak HTML pertama tanpa *flash* konten saat reload, plus sinkronisasi `document.title`, serta dukungan multi-repo & optional Live Demo pada kartu proyek.
 - **Blog Teknis Lokal:** Rute `/tulisan` (dengan filter kategori) dan `/tulisan/[slug]` menggunakan *Static Site Generation* (`dynamicParams = false`), ditambah halaman 404 kustom bergaya Terra.
 - **Form Kontak API (`POST /api/contact`):** Validasi server-side bilingual, sanitasi header, batas payload 16 KB, *honeypot* anti-spam, *rate-limiting* per IP. Pesan hanya dikirim jika `FORMSPREE_ENDPOINT` (atau kredensial Resend) diisi; tanpa itu form menampilkan pesan "belum terhubung" dan tidak berpura-pura sukses.
-- **Kualitas Teknis & SEO:** Header keamanan HTTP (`nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`), favicon SVG & ICO, `/robots.txt`, `/sitemap.xml`, dan aksesibilitas *skip-to-content*.
+- **Kualitas Teknis & SEO:** Header keamanan HTTP (`nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`), favicon SVG & ICO, `/robots.txt`, `/sitemap.xml`, error boundary & skeleton loading bergaya Terra, dukungan `prefers-reduced-motion`, dan aksesibilitas *skip-to-content*.
+- **Tes & CI:** 16 unit test Vitest untuk API kontak (validasi, honeypot, rate limiting, pemilihan provider email) plus GitHub Actions yang menjalankan typecheck, lint, test, dan build otomatis di tiap push/PR ke `main`.
 
 ## Menjalankan Secara Lokal
 
@@ -39,5 +40,6 @@ Buka [http://localhost:3000](http://localhost:3000) di browser.
 ```bash
 npm run typecheck
 npm run lint
+npm run test
 npm run build
 ```
