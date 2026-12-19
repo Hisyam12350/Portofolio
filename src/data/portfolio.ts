@@ -2,8 +2,8 @@ import type { PortfolioData } from "@/types/portfolio";
 
 /**
  * Single Source of Truth untuk seluruh konten portofolio (Bilingual ID / EN).
- * Cukup edit file ini untuk mengganti profil, proyek, tech stack, pengalaman,
- * sertifikasi, testimoni, dan tautan dengan data aslimu.
+ * Cukup edit file ini untuk mengganti profil, tentang, proyek, tech stack,
+ * pengalaman, dan tautan dengan data aslimu.
  */
 export const portfolioData: PortfolioData = {
   profile: {
@@ -15,12 +15,9 @@ export const portfolioData: PortfolioData = {
     cvFilename: "CV-Muhammad-Hisyam-Alif.pdf",
     githubUrl: "https://github.com/Hisyam12350",
     linkedinUrl: "https://www.linkedin.com/in/hisyam-alif-467215424/",
+    whatsappUrl: "https://wa.me/62895385714050",
+    whatsappDisplay: "+62 895-3857-14050",
     available: true,
-    heroImage: "/images/hero-workspace.jpg",
-    heroImageAlt: {
-      id: "Foto ruang kerja developer bernuansa kayu natural dan tanaman hijau dengan laptop",
-      en: "Natural sunlit developer workspace with wooden desk, indoor plants, and laptop",
-    },
   },
   hero: {
     eyebrow: {
@@ -41,22 +38,74 @@ export const portfolioData: PortfolioData = {
       id: "Pelajar · Aktif Membangun Proyek · Bertumbuh Secara Konsisten",
       en: "Student · Active Project Builder · Continuous Self-Improvement",
     },
+    principles: [
+      {
+        title: {
+          id: "Struktur kode yang rapi",
+          en: "Clean code structure",
+        },
+        description: {
+          id: "Mudah dibaca, mudah dilanjutkan, dan tidak bergantung pada satu orang saja.",
+          en: "Easy to read, easy to pick up, and never dependent on one person only.",
+        },
+      },
+      {
+        title: {
+          id: "Antarmuka yang intuitif",
+          en: "Intuitive interfaces",
+        },
+        description: {
+          id: "Fungsi jelas, alur singkat, dan tidak menyulitkan orang yang memakainya.",
+          en: "Clear functions, short flows, and no friction for the people using it.",
+        },
+      },
+      {
+        title: {
+          id: "Terus bertumbuh",
+          en: "Keep growing",
+        },
+        description: {
+          id: "Setiap proyek jadi kesempatan untuk memperbaiki cara saya bekerja.",
+          en: "Every project is a chance to improve the way I work.",
+        },
+      },
+    ],
+  },
+  about: {
+    paragraphs: [
+      {
+        id: "Saya adalah pelajar SMK Taruna Bhakti Depok jurusan Rekayasa Perangkat Lunak dengan minat di bidang pengembangan perangkat lunak, teknologi, dan artificial intelligence. Saya membangun aplikasi web, mobile, dan REST API menggunakan Next.js, Express.js, dan React Native, dengan fokus pada struktur kode yang rapi serta pengalaman pengguna yang nyaman.",
+        en: "I am a vocational high school student at SMK Taruna Bhakti Depok, majoring in Software Engineering, with a strong interest in software development, technology, and artificial intelligence. I build web, mobile, and REST API applications with Next.js, Express.js, and React Native, focusing on clean code structure and a pleasant user experience.",
+      },
+      {
+        id: "Saya nyaman bekerja secara mandiri maupun dalam tim, memiliki dasar pemrograman, pengelolaan basis data, dan pengembangan web. Saat ini saya sedang menjalani praktik kerja industri di bidang pengembangan aplikasi mobile, dan terbuka untuk kesempatan magang maupun posisi full-time junior.",
+        en: "I am comfortable working independently or in a team, with foundational skills in programming, database management, and web development. I am currently completing an industry internship in mobile app development and am open to internship and junior full-time opportunities.",
+      },
+    ],
+    education: {
+      id: "SMK Taruna Bhakti Depok · Rekayasa Perangkat Lunak",
+      en: "SMK Taruna Bhakti Depok · Software Engineering",
+    },
+    focus: {
+      id: "Web, mobile & REST API · Next.js, Express.js, React Native",
+      en: "Web, mobile & REST API · Next.js, Express.js, React Native",
+    },
   },
   projects: [
     {
-      id: "concertix",
+      id: "ovation",
       number: "01",
       category: {
         id: "E-TICKETING · WEB, MOBILE & API",
         en: "E-TICKETING · WEB, MOBILE & API",
       },
       role: {
-        id: "Peran: Solo Full-Stack",
-        en: "Role: Solo Full-Stack",
+        id: "Peran: Solo Full-Stack (Proyek UKK)",
+        en: "Role: Solo Full-Stack (Academic Project)",
       },
       title: {
-        id: "Concertix — Platform E-Ticketing Konser Terintegrasi",
-        en: "Concertix — Integrated Concert E-Ticketing Platform",
+        id: "Ovation — Platform E-Ticketing Konser Terintegrasi",
+        en: "Ovation — Integrated Concert E-Ticketing Platform",
       },
       problemAndGoal: {
         id: "Penjualan tiket konser berskala besar rentan terhadap double booking, overselling saat war tiket, proses refund yang lambat, serta antrean dan pemalsuan tiket di gate. Bertujuan menghadirkan ekosistem web, mobile, dan REST API yang menjaga akurasi kuota, mengotomatisasi transaksi, dan mempercepat validasi check-in.",
@@ -97,11 +146,20 @@ export const portfolioData: PortfolioData = {
         id: "Ekosistem 3 repositori (Backoffice & QR Scanner, Mobile Customer, REST API) dengan dokumentasi README lengkap",
         en: "3-repository ecosystem (Backoffice & QR Scanner, Customer Mobile App, REST API) with complete README documentation",
       },
-      image: "/images/project-kasflow.jpg",
+      image: "/images/project-ovation.png",
       imageAlt: {
-        id: "Pratinjau antarmuka platform e-ticketing konser Concertix",
-        en: "Interface preview of Concertix concert e-ticketing platform",
+        id: "Dashboard backoffice Ovation yang menampilkan peran Admin/SuperAdmin, status refund, dan menu Gate Check-In",
+        en: "Ovation backoffice dashboard showing Admin/SuperAdmin roles, refund status, and Gate Check-In menu",
       },
+      additionalImages: [
+        {
+          src: "/images/project-ovation-mobile.png",
+          alt: {
+            id: "Aplikasi mobile customer Ovation dengan daftar konser di Bandung dan kartu promosi konser",
+            en: "Ovation customer mobile app showing concerts in Bandung and a featured concert card",
+          },
+        },
+      ],
     },
     {
       id: "lapor",
@@ -205,10 +263,10 @@ export const portfolioData: PortfolioData = {
         id: "Website produksi aktif untuk pemain Java & Bedrock (play.valoriasmp.my.id)",
         en: "Live production storefront for Java & Bedrock players (play.valoriasmp.my.id)",
       },
-      image: "/images/project-docubrief.jpg",
+      image: "/images/project-valoria.png",
       imageAlt: {
-        id: "Pratinjau antarmuka website top-up dan komunitas server Minecraft Valoria SMP",
-        en: "Interface preview of Valoria SMP Minecraft server top-up and community website",
+        id: "Beranda website Valoria SMP yang menampilkan status server online untuk edisi Java dan Bedrock",
+        en: "Valoria SMP homepage showing online server status for Java and Bedrock editions",
       },
     },
     {
@@ -223,8 +281,8 @@ export const portfolioData: PortfolioData = {
         en: "Role: Solo Full-Stack",
       },
       title: {
-        id: "Sistem Peminjaman Sarana Prasarana Sekolah",
-        en: "School Facilities & Equipment Lending System",
+        id: "Lif-Pas — Sistem Peminjaman Sarana Prasarana",
+        en: "Lif-Pas — School Facilities & Equipment Lending System",
       },
       problemAndGoal: {
         id: "Pencatatan peminjaman alat sekolah secara manual memicu benturan jadwal, informasi ketersediaan yang tidak akurat, birokrasi persetujuan yang lambat, serta risiko kehilangan akibat riwayat kondisi barang yang tidak terdokumentasi. Bertujuan mendigitalisasi proses reservasi, pemantauan ketersediaan real-time, dan pengembalian inventaris sekolah.",
@@ -252,203 +310,167 @@ export const portfolioData: PortfolioData = {
         id: "Aplikasi full-stack Next.js + MySQL dilengkapi skema SQL dan dokumentasi alur peminjaman",
         en: "Full-stack Next.js + MySQL web app with SQL schema and borrowing workflow documentation",
       },
-      image: "/images/project-kasflow.jpg",
+      image: "/images/project-lif-pas.png",
       imageAlt: {
-        id: "Pratinjau antarmuka sistem peminjaman sarana prasarana sekolah",
-        en: "Interface preview of school facilities and equipment lending system",
+        id: "Beranda aplikasi Lif-Pas dengan katalog kategori sarana prasarana sekolah",
+        en: "Lif-Pas home screen with school equipment categories",
       },
     },
   ],
   techStack: [
     {
-      number: "01",
       category: {
         id: "01 Bahasa Pemrograman",
         en: "01 Programming Languages",
       },
       items: [
         "TypeScript",
-        "JavaScript (ES2024)",
+        "JavaScript",
         "SQL",
-        { id: "Go (Dasar)", en: "Go (Basic)" },
+        { id: "Dart (Dasar)", en: "Dart (Basic)" },
       ],
     },
     {
-      number: "02",
       category: {
-        id: "02 Frontend",
-        en: "02 Frontend",
+        id: "02 Frontend & Mobile",
+        en: "02 Frontend & Mobile",
       },
       items: [
-        "Next.js (App Router)",
-        "React 19",
+        "Next.js",
+        "React",
+        "React Native / Expo",
         "Tailwind CSS",
-        "Radix UI",
-        "Framer Motion",
+        { id: "Flutter (Dasar)", en: "Flutter (Basic)" },
       ],
     },
     {
-      number: "03",
       category: {
         id: "03 Backend & Database",
         en: "03 Backend & Database",
       },
-      items: ["Node.js", "NestJS", "PostgreSQL", "Prisma ORM", "Redis"],
+      items: ["Node.js", "Express.js", "PostgreSQL", "MySQL", "Redis"],
     },
     {
-      number: "04",
       category: {
-        id: "04 DevOps & Testing",
-        en: "04 DevOps & Testing",
+        id: "04 Tools & Cloud",
+        en: "04 Tools & Cloud",
       },
-      items: [
-        "Docker",
-        "GitHub Actions",
-        "Playwright",
-        "Vitest",
-        "Vercel / AWS",
-      ],
+      items: ["Git & GitHub", "Vercel", "Supabase", "Postman", "VS Code"],
     },
   ],
   experiences: [
     {
-      id: "nusantara-digital",
+      id: "abhimantra-pkl",
       title: {
-        id: "Senior Full-Stack Engineer",
-        en: "Senior Full-Stack Engineer",
+        id: "Frontend Mobile Developer (PKL)",
+        en: "Frontend Mobile Developer (Intern)",
       },
-      organization: "PT Nusantara Digital",
+      organization: "Abhimantra Sistem Solusindo",
       period: {
-        id: "2022 – Sekarang",
-        en: "2022 – Present",
+        id: "2026 – 2027 · Sedang Berjalan",
+        en: "2026 – 2027 · Ongoing",
       },
       highlight: true,
       bullets: [
         {
-          id: "Memimpin migrasi arsitektur monolitik ke Next.js App Router, menurunkan waktu muat halaman (LCP) sebesar 42%.",
-          en: "Led the migration from a monolithic architecture to Next.js App Router, reducing page load time (LCP) by 42%.",
+          id: "Membangun komponen antarmuka (UI) aplikasi mobile menggunakan Flutter dan Dart sesuai rancangan desain serta tata letak responsif.",
+          en: "Built mobile application UI components using Flutter and Dart aligned with design specifications and responsive layouts.",
         },
         {
-          id: "Merancang API gateway dan skema database PostgreSQL yang melayani lebih dari 150.000 permintaan harian dengan uptime 99.9%.",
-          en: "Designed the API gateway and PostgreSQL database schema serving over 150,000 daily requests with 99.9% uptime.",
+          id: "Melakukan slicing desain ke kode yang terstruktur serta mengintegrasikan endpoint REST API backend untuk alur data dan interaksi pengguna.",
+          en: "Translated UI designs into structured code and integrated backend REST API endpoints for live data flows and user interactions.",
         },
         {
-          id: "Membimbing 4 engineer junior melalui code review terstruktur dan standarisasi pengujian otomatis.",
-          en: "Mentored 4 junior engineers through structured code reviews and automated testing standards.",
-        },
-      ],
-    },
-    {
-      id: "studio-karya-web",
-      title: {
-        id: "Software Engineer",
-        en: "Software Engineer",
-      },
-      organization: "Studio Karya Web",
-      period: {
-        id: "2020 – 2021",
-        en: "2020 – 2021",
-      },
-      bullets: [
-        {
-          id: "Mengembangkan 8+ aplikasi web klien menggunakan React, Node.js, dan Tailwind CSS tepat waktu.",
-          en: "Developed 8+ client web applications using React, Node.js, and Tailwind CSS on schedule.",
-        },
-        {
-          id: "Mengintegrasikan payment gateway lokal (Midtrans & Xendit) dengan tingkat keberhasilan transaksi 99.4%.",
-          en: "Integrated local payment gateways (Midtrans & Xendit) achieving a 99.4% transaction success rate.",
+          id: "Berkolaborasi dengan tim developer dalam pengujian antarmuka, perbaikan bug tampilan, dan menjaga konsistensi komponen aplikasi.",
+          en: "Collaborated with the engineering team on UI testing, visual bug fixes, and maintaining component consistency across screens.",
         },
       ],
     },
     {
-      id: "next-auth-oss",
+      id: "valoria-smp-maintainer",
       title: {
-        id: "Kontributor Open-Source",
-        en: "Open-Source Contributor",
+        id: "Full-Stack Maintainer — Valoria SMP (Proyek Komunitas)",
+        en: "Full-Stack Maintainer — Valoria SMP (Community Project)",
       },
-      organization: "Next-Auth Ecosystem",
+      organization: "Valoria SMP (valoriasmp.com)",
       period: {
-        id: "2023 – Sekarang",
-        en: "2023 – Present",
+        id: "Mei 2026 – Juli 2026",
+        en: "May 2026 – July 2026",
       },
       bullets: [
         {
-          id: "Berkontribusi pada perbaikan dokumentasi dan tipe TypeScript untuk adapter database Prisma.",
-          en: "Contributed documentation improvements and TypeScript types for the Prisma database adapter.",
+          id: "Menyempurnakan eksekusi otomatis top-up points dan money ke server Minecraft melalui RCON dengan fallback slug parsing saat notifikasi pembayaran diterima.",
+          en: "Hardened automated Minecraft RCON execution for points and money top-ups with fallback slug parsing on incoming payment notifications.",
         },
         {
-          id: "Membantu menyelesaikan 10+ isu komunitas terkait sesi autentikasi di Edge Runtime.",
-          en: "Helped resolve 10+ community issues related to authentication sessions in Edge Runtime.",
+          id: "Menjaga konsistensi sinkronisasi rank tertinggi pemain lintas database Supabase dan MariaDB/MySQL serta memigrasi pengecekan status server Java & Bedrock ke mcstatus.io.",
+          en: "Preserved highest player rank consistency across Supabase and MariaDB/MySQL sync while migrating Java & Bedrock server status checks to mcstatus.io.",
+        },
+        {
+          id: "Menangani perbaikan sesi login admin, stabilitas dashboard pemain, serta integrasi proteksi anti-bot Cloudflare Turnstile di lingkungan produksi.",
+          en: "Resolved admin login session issues, improved player dashboard stability, and configured Cloudflare Turnstile bot protection in production.",
+        },
+      ],
+    },
+    {
+      id: "ukk-ovation",
+      title: {
+        id: "Solo Full-Stack Developer — Ovation (Proyek UKK)",
+        en: "Solo Full-Stack Developer — Ovation (Academic Project)",
+      },
+      organization: "SMK Taruna Bhakti Depok · UKK Rekayasa Perangkat Lunak",
+      period: {
+        id: "Oktober – Desember 2026",
+        en: "October – December 2026",
+      },
+      bullets: [
+        {
+          id: "Merancang dan membangun ekosistem e-ticketing konser lintas 3 repositori: Web Backoffice & Gate QR Scanner (Next.js), Aplikasi Mobile Customer (React Native/Expo), dan REST API (Express.js).",
+          en: "Designed and built a 3-repository concert e-ticketing ecosystem covering a Next.js Backoffice & Gate QR Scanner, React Native/Expo customer app, and Express.js REST API.",
+        },
+        {
+          id: "Mengimplementasikan atomic seat locking dengan auto-release lock kadaluwarsa di PostgreSQL/Supabase, rate-limiting Redis, serta pembayaran Midtrans Snap dan alur refund.",
+          en: "Implemented atomic seat locking with stale-lock auto-release in PostgreSQL/Supabase, Redis rate limiting, and Midtrans Snap payment with refund flows.",
+        },
+        {
+          id: "Menerapkan pola BFF dengan cookie JWT httpOnly, otorisasi RBAC 4 peran (SuperAdmin, Admin, Scanner, Customer), dan pemindaian E-Ticket QR Code real-time.",
+          en: "Built a BFF auth pattern with httpOnly JWT cookies, 4-role RBAC (SuperAdmin, Admin, Scanner, Customer), and real-time QR Code e-ticket validation.",
+        },
+      ],
+    },
+    {
+      id: "blockchain-ai-intro",
+      title: {
+        id: "Pengenalan Blockchain & Machine Learning",
+        en: "Introduction to Blockchain & Machine Learning",
+      },
+      organization: "SMK Taruna Bhakti Depok",
+      period: {
+        id: "April 2026",
+        en: "April 2026",
+      },
+      bullets: [
+        {
+          id: "Pengenalan tentang Blockchain dan Machine Learning.",
+          en: "Introduction to blockchain and machine learning.",
         },
       ],
     },
   ],
-  achievements: [
-    {
-      id: "hackathon-fintech",
-      eyebrow: {
-        id: "HACKATHON · 2025",
-        en: "HACKATHON · 2025",
-      },
-      title: {
-        id: "Juara 1 Hackathon FinTech Nasional",
-        en: "1st Place National FinTech Hackathon",
-      },
-      description: {
-        id: "Membangun prototipe rekonsiliasi invoice UMKM real-time dalam 48 jam bersama tim 3 orang.",
-        en: "Built a real-time MSME invoice reconciliation prototype in 48 hours with a 3-person team.",
-      },
-    },
-    {
-      id: "aws-certified",
-      eyebrow: {
-        id: "SERTIFIKASI · 2024",
-        en: "CERTIFICATION · 2024",
-      },
-      title: {
-        id: "AWS Certified Developer – Associate",
-        en: "AWS Certified Developer – Associate",
-      },
-      description: {
-        id: "Validasi arsitektur cloud, serverless, keamanan IAM, dan deployment produksi di AWS.",
-        en: "Validated cloud architecture, serverless, IAM security, and production deployment skills on AWS.",
-      },
-    },
-    {
-      id: "jakartajs-speaker",
-      eyebrow: {
-        id: "KOMUNITAS · 2025",
-        en: "COMMUNITY · 2025",
-      },
-      title: {
-        id: "Pembicara JakartaJS Tech Meetup",
-        en: "Speaker at JakartaJS Tech Meetup",
-      },
-      description: {
-        id: "Membawakan sesi praktis optimasi query PostgreSQL dan pola arsitektur Next.js App Router.",
-        en: "Delivered a practical session on PostgreSQL query optimization and Next.js App Router architecture patterns.",
-      },
-    },
-  ],
-  testimonial: {
-    quote: {
-      id: "“Raka memiliki ketenangan langka dalam menghadapi masalah teknis yang kompleks. Ia tidak hanya menulis kode yang bersih dan teruji, tetapi juga selalu memikirkan pengalaman pengguna akhir.”",
-      en: "“Raka brings a rare calmness to complex technical challenges. He not only writes clean, well-tested code, but also consistently thinks about the end-user experience.”",
-    },
-    initials: "DM",
-    author: "Dimas Mahendra",
-    role: "Engineering Manager, PT Nusantara Digital",
-  },
   ui: {
     nav: {
+      about: { id: "Tentang", en: "About" },
       projects: { id: "Proyek", en: "Projects" },
       skills: { id: "Keahlian", en: "Skills" },
       experience: { id: "Pengalaman", en: "Experience" },
-      achievements: { id: "Pencapaian", en: "Achievements" },
       writing: { id: "Tulisan", en: "Writing" },
       contact: { id: "Kontak", en: "Contact" },
     },
     statusAvailable: { id: "Tersedia", en: "Available" },
+    availabilityDetail: {
+      id: "Menerima magang & posisi full-time junior",
+      en: "Open to internships & junior full-time roles",
+    },
     downloadCv: { id: "Download CV", en: "Download CV" },
     downloadCvPdf: { id: "Download CV (PDF)", en: "Download CV (PDF)" },
     openMenu: { id: "Buka menu", en: "Open menu" },
@@ -461,6 +483,10 @@ export const portfolioData: PortfolioData = {
     articlesPageTitle: {
       id: "Tulisan & Catatan Teknis",
       en: "Technical Writing & Notes",
+    },
+    articlesPageDescription: {
+      id: "Catatan teknis seputar arsitektur, frontend, dan praktik produksi dari proyek yang saya bangun.",
+      en: "Technical notes on architecture, frontend, and production practices from projects I have built.",
     },
     notFoundPageTitle: {
       id: "Halaman Tidak Ditemukan",
@@ -485,10 +511,27 @@ export const portfolioData: PortfolioData = {
     heroRoleLabel: { id: "PERAN & FOKUS", en: "ROLE & FOCUS" },
     heroMetricsLabel: { id: "LATAR & KOMITMEN", en: "BACKGROUND & COMMITMENT" },
     heroLinksLabel: { id: "TAUTAN & SOSIAL", en: "LINKS & SOCIALS" },
+    heroPrinciplesLabel: {
+      id: "CARA SAYA BEKERJA",
+      en: "HOW I WORK",
+    },
     sections: {
+      aboutEyebrow: {
+        id: "01 / TENTANG SAYA",
+        en: "01 / ABOUT ME",
+      },
+      aboutTitle: {
+        id: "Sedikit tentang saya",
+        en: "A little about me",
+      },
+      aboutLocation: { id: "Lokasi", en: "Location" },
+      aboutEducation: { id: "Pendidikan", en: "Education" },
+      aboutFocus: { id: "Fokus", en: "Focus" },
+      aboutAvailability: { id: "Ketersediaan", en: "Availability" },
+      aboutContact: { id: "Hubungi langsung", en: "Get in touch" },
       projectsEyebrow: {
-        id: "01 / STUDI KASUS TERPILIH",
-        en: "01 / SELECTED CASE STUDIES",
+        id: "02 / STUDI KASUS TERPILIH",
+        en: "02 / SELECTED CASE STUDIES",
       },
       projectsTitle: { id: "Proyek Pilihan", en: "Featured Projects" },
       projectsDesc: {
@@ -502,24 +545,16 @@ export const portfolioData: PortfolioData = {
       },
       liveDemo: { id: "Live Demo", en: "Live Demo" },
       githubRepo: { id: "GitHub Repo", en: "GitHub Repo" },
-      skillsEyebrow: { id: "02 / KEAHLIAN TEKNIS", en: "02 / TECHNICAL SKILLS" },
+      skillsEyebrow: { id: "03 / KEAHLIAN TEKNIS", en: "03 / TECHNICAL SKILLS" },
       skillsTitle: { id: "Tech Stack & Perkakas", en: "Tech Stack & Tooling" },
-      experienceEyebrow: { id: "03 / REKAM JEJAK", en: "03 / TRACK RECORD" },
+      experienceEyebrow: { id: "04 / REKAM JEJAK", en: "04 / TRACK RECORD" },
       experienceTitle: {
         id: "Pengalaman & Kontribusi",
         en: "Experience & Contributions",
       },
       experienceDesc: {
-        id: "Perjalanan membangun produk digital dari skala agensi hingga sistem produksi bertrafik tinggi, serta kontribusi aktif di ekosistem open-source.",
-        en: "A journey of building digital products from agency scale to high-traffic production systems, alongside active open-source contributions.",
-      },
-      achievementsEyebrow: {
-        id: "04 / SERTIFIKASI & PENCAPAIAN",
-        en: "04 / CERTIFICATIONS & ACHIEVEMENTS",
-      },
-      achievementsTitle: {
-        id: "Sertifikasi & Pencapaian",
-        en: "Certifications & Achievements",
+        id: "Pengalaman yang sedang berjalan: praktik kerja industri pengembangan aplikasi mobile, pengembangan proyek komunitas, proyek akademik UKK, serta dasar blockchain dan machine learning.",
+        en: "Ongoing and academic experience: mobile development internship, community project work, a vocational competency (UKK) project, and fundamentals of blockchain and machine learning.",
       },
       writingEyebrow: {
         id: "05 / TULISAN & CATATAN",
@@ -547,7 +582,7 @@ export const portfolioData: PortfolioData = {
       },
       copyEmail: { id: "Salin Email", en: "Copy Email" },
       copied: { id: "Tersalin!", en: "Copied!" },
-      copyFailed: { id: "Salin manual", en: "Copy manually" },
+      copyFailed: { id: "Gagal menyalin", en: "Copy failed" },
       formName: { id: "Nama", en: "Name" },
       formNamePlaceholder: { id: "Nama lengkap Anda", en: "Your full name" },
       formEmail: { id: "Email", en: "Email" },

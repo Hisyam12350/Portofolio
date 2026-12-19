@@ -1,10 +1,10 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { AboutSection } from "@/components/AboutSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { TechStackSection } from "@/components/TechStackSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
-import { AchievementsSection } from "@/components/AchievementsSection";
-import { TestimonialAndWritingSection } from "@/components/TestimonialAndWritingSection";
+import { WritingSection } from "@/components/WritingSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
@@ -18,11 +18,11 @@ export default function HomePage() {
         className="flex-1 w-full max-w-7xl mx-auto px-6 lg:px-12 focus:outline-none"
       >
         <Hero />
+        <AboutSection />
         <ProjectsSection />
         <TechStackSection />
         <ExperienceSection />
-        <AchievementsSection />
-        <TestimonialAndWritingSection />
+        <WritingSection />
         <ContactSection />
       </main>
       <Footer />

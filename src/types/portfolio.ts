@@ -10,6 +10,11 @@ export interface ProjectRepoLink {
   url: string;
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: LocalizedText;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -27,10 +32,10 @@ export interface ProjectItem {
   demoNote: LocalizedText;
   image: string;
   imageAlt: LocalizedText;
+  additionalImages?: ProjectImage[];
 }
 
 export interface TechStackRow {
-  number: string;
   category: LocalizedText;
   items: (string | LocalizedText)[];
 }
@@ -42,20 +47,6 @@ export interface ExperienceItem {
   period: LocalizedText;
   highlight?: boolean;
   bullets: LocalizedText[];
-}
-
-export interface AchievementItem {
-  id: string;
-  eyebrow: LocalizedText;
-  title: LocalizedText;
-  description: LocalizedText;
-}
-
-export interface TestimonialItem {
-  quote: LocalizedText;
-  initials: string;
-  author: string;
-  role: string;
 }
 
 export interface ArticleSection {
@@ -73,6 +64,7 @@ export interface ArticleItem {
   category: LocalizedText;
   readTime: LocalizedText;
   publishedAt: LocalizedText;
+  datePublished: string;
   title: LocalizedText;
   excerpt: LocalizedText;
   sections: ArticleSection[];
@@ -88,9 +80,9 @@ export interface PortfolioData {
     cvFilename: string;
     githubUrl: string;
     linkedinUrl: string;
+    whatsappUrl: string;
+    whatsappDisplay: string;
     available: boolean;
-    heroImage: string;
-    heroImageAlt: LocalizedText;
   };
   hero: {
     eyebrow: LocalizedText;
@@ -98,22 +90,27 @@ export interface PortfolioData {
     subtitle: LocalizedText;
     focusSummary: string;
     keyMetrics: LocalizedText;
+    principles: { title: LocalizedText; description: LocalizedText }[];
+  };
+  about: {
+    paragraphs: LocalizedText[];
+    education: LocalizedText;
+    focus: LocalizedText;
   };
   projects: ProjectItem[];
   techStack: TechStackRow[];
   experiences: ExperienceItem[];
-  achievements: AchievementItem[];
-  testimonial: TestimonialItem;
   ui: {
     nav: {
+      about: LocalizedText;
       projects: LocalizedText;
       skills: LocalizedText;
       experience: LocalizedText;
-      achievements: LocalizedText;
       writing: LocalizedText;
       contact: LocalizedText;
     };
     statusAvailable: LocalizedText;
+    availabilityDetail: LocalizedText;
     downloadCv: LocalizedText;
     downloadCvPdf: LocalizedText;
     openMenu: LocalizedText;
@@ -121,6 +118,7 @@ export interface PortfolioData {
     primaryNavAria: LocalizedText;
     skipToContent: LocalizedText;
     articlesPageTitle: LocalizedText;
+    articlesPageDescription: LocalizedText;
     notFoundPageTitle: LocalizedText;
     notFoundEyebrow: LocalizedText;
     notFoundTitle: LocalizedText;
@@ -132,7 +130,15 @@ export interface PortfolioData {
     heroRoleLabel: LocalizedText;
     heroMetricsLabel: LocalizedText;
     heroLinksLabel: LocalizedText;
+    heroPrinciplesLabel: LocalizedText;
     sections: {
+      aboutEyebrow: LocalizedText;
+      aboutTitle: LocalizedText;
+      aboutLocation: LocalizedText;
+      aboutEducation: LocalizedText;
+      aboutFocus: LocalizedText;
+      aboutAvailability: LocalizedText;
+      aboutContact: LocalizedText;
       projectsEyebrow: LocalizedText;
       projectsTitle: LocalizedText;
       projectsDesc: LocalizedText;
@@ -145,8 +151,6 @@ export interface PortfolioData {
       experienceEyebrow: LocalizedText;
       experienceTitle: LocalizedText;
       experienceDesc: LocalizedText;
-      achievementsEyebrow: LocalizedText;
-      achievementsTitle: LocalizedText;
       writingEyebrow: LocalizedText;
       writingTitle: LocalizedText;
       viewAllArticles: LocalizedText;

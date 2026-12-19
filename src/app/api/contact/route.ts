@@ -29,6 +29,7 @@ const MESSAGES: Record<
     invalidMessage: string;
     resendFailed: string;
     formspreeFailed: string;
+    notConnected: string;
   }
 > = {
   id: {
@@ -41,6 +42,8 @@ const MESSAGES: Record<
     invalidMessage: "Pesan minimal 10 karakter dan maksimal 3000 karakter.",
     resendFailed: "Gagal meneruskan pesan ke layanan email. Silakan coba lagi.",
     formspreeFailed: "Gagal meneruskan pesan ke Formspree. Silakan coba lagi.",
+    notConnected:
+      "Form kontak belum terhubung ke layanan email. Silakan hubungi saya langsung melalui alamat email yang tertera di halaman ini.",
   },
   en: {
     payloadTooLarge: "Payload size is too large (16 KB maximum).",
@@ -53,6 +56,8 @@ const MESSAGES: Record<
     resendFailed:
       "Failed to forward message to the email service. Please try again.",
     formspreeFailed: "Failed to forward message to Formspree. Please try again.",
+    notConnected:
+      "The contact form is not connected to an email service yet. Please reach out using the email address listed on this page.",
   },
 };
 
@@ -106,6 +111,15 @@ function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number }
 }
 
 export async function POST(request: Request) {
+  // Reject oversized bodies before buffering them into memory.
+  const contentLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return NextResponse.json(
+      { ok: false, error: MESSAGES.id.payloadTooLarge },
+      { status: 413 }
+    );
+  }
+
   let rawText: string;
   try {
     rawText = await request.text();
@@ -116,9 +130,14 @@ export async function POST(request: Request) {
     );
   }
 
+  // Before JSON.parse we can still infer the requested language from raw text.
+  const earlyMsg = /"lang"\s*:\s*"en"/.test(rawText)
+    ? MESSAGES.en
+    : MESSAGES.id;
+
   if (Buffer.byteLength(rawText, "utf8") > MAX_BODY_BYTES) {
     return NextResponse.json(
-      { ok: false, error: MESSAGES.id.payloadTooLarge },
+      { ok: false, error: earlyMsg.payloadTooLarge },
       { status: 413 }
     );
   }
@@ -128,7 +147,7 @@ export async function POST(request: Request) {
     rawBody = JSON.parse(rawText);
   } catch {
     return NextResponse.json(
-      { ok: false, error: MESSAGES.id.invalidJson },
+      { ok: false, error: earlyMsg.invalidJson },
       { status: 400 }
     );
   }
@@ -139,7 +158,7 @@ export async function POST(request: Request) {
     Array.isArray(rawBody)
   ) {
     return NextResponse.json(
-      { ok: false, error: MESSAGES.id.invalidJson },
+      { ok: false, error: earlyMsg.invalidJson },
       { status: 400 }
     );
   }
@@ -151,19 +170,6 @@ export async function POST(request: Request) {
   // Honeypot anti-spam: silently accept bot submissions without forwarding
   if (typeof body.company === "string" && body.company.trim().length > 0) {
     return NextResponse.json({ ok: true, mode: "filtered" }, { status: 200 });
-  }
-
-  // Sliding-window rate limit per IP
-  const ip = getClientIp(request);
-  const rateCheck = checkRateLimit(ip);
-  if (!rateCheck.allowed) {
-    return NextResponse.json(
-      { ok: false, error: msg.rateLimited },
-      {
-        status: 429,
-        headers: { "Retry-After": String(rateCheck.retryAfterSec) },
-      }
-    );
   }
 
   // Sanitize newlines out of name to prevent email header/subject injection
@@ -192,6 +198,19 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: msg.invalidMessage },
       { status: 400 }
+    );
+  }
+
+  // Sliding-window rate limit, applied only after input is valid.
+  const ip = getClientIp(request);
+  const rateCheck = checkRateLimit(ip);
+  if (!rateCheck.allowed) {
+    return NextResponse.json(
+      { ok: false, error: msg.rateLimited },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateCheck.retryAfterSec) },
+      }
     );
   }
 
@@ -246,7 +265,14 @@ export async function POST(request: Request) {
           Accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _replyto: email,
+          _gotcha: "",
+          _subject: `[Portofolio] Pesan baru dari ${name}`,
+        }),
         signal: AbortSignal.timeout(10000),
       });
 
@@ -267,12 +293,12 @@ export async function POST(request: Request) {
     }
   }
 
-  // Safe local/preview mode when no external email provider is configured yet
-  console.info("[POST /api/contact] Validated local message:", {
-    name,
-    email,
-    messageLength: message.length,
-  });
-
-  return NextResponse.json({ ok: true, mode: "local" }, { status: 200 });
+  // No provider configured: never report success for a message nobody receives.
+  console.warn(
+    "[POST /api/contact] No email provider configured; message not delivered"
+  );
+  return NextResponse.json(
+    { ok: false, error: msg.notConnected, mode: "local" },
+    { status: 503 }
+  );
 }

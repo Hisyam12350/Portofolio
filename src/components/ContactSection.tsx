@@ -158,6 +158,17 @@ export function ContactSection() {
             ·
           </span>
           <a
+            href={profile.whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-mono-tech text-xs text-on-surface-variant hover:text-primary underline underline-offset-4 transition-colors"
+          >
+            WhatsApp
+          </a>
+          <span className="text-outline-variant" aria-hidden="true">
+            ·
+          </span>
+          <a
             href={profile.cvUrl}
             download={profile.cvFilename}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-primary text-xs font-medium hover:bg-surface-container transition-colors"

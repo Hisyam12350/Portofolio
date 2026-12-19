@@ -36,12 +36,13 @@ export function Footer() {
           >
             Email
           </a>
-          <a
-            href="#"
-            className="font-mono-tech text-xs text-primary hover:underline underline-offset-4"
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="font-mono-tech text-xs text-primary hover:underline underline-offset-4 cursor-pointer"
           >
             {t(ui.sections.footerTop)}
-          </a>
+          </button>
         </div>
       </div>
     </footer>

@@ -4,10 +4,24 @@ import { Footer } from "@/components/Footer";
 import { ArticlesIndexClient } from "@/components/ArticlesIndexClient";
 import { portfolioData } from "@/data/portfolio";
 
+const { articlesPageTitle, articlesPageDescription } = portfolioData.ui;
+
 export const metadata: Metadata = {
-  title: `Tulisan & Catatan Teknis — ${portfolioData.profile.name}`,
-  description:
-    "Catatan teknis seputar arsitektur database, frontend modern, dan praktik DevOps.",
+  title: articlesPageTitle.id,
+  description: articlesPageDescription.id,
+  alternates: { canonical: "/tulisan" },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "/tulisan",
+    title: articlesPageTitle.id,
+    description: articlesPageDescription.id,
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function ArticlesPage() {

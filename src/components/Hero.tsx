@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
@@ -109,17 +108,25 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Wide Editorial Workspace Banner */}
-      <div className="mt-10 overflow-hidden rounded-xl border border-outline-variant/50 soft-shadow">
-        <div className="relative w-full aspect-[21/8]">
-          <Image
-            src={profile.heroImage}
-            alt={t(profile.heroImageAlt)}
-            fill
-            priority
-            sizes="(max-width: 1280px) 100vw, 1200px"
-            className="object-cover"
-          />
+      {/* Editorial principles panel — no stock imagery */}
+      <div className="mt-10 rounded-xl border border-outline-variant/60 bg-surface-container-low p-8 sm:p-10 soft-shadow">
+        <p className="font-mono-tech text-xs text-tertiary mb-6">
+          {t(ui.heroPrinciplesLabel)}
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+          {hero.principles.map((principle, index) => (
+            <div key={principle.title.id} className="space-y-2">
+              <p className="font-mono-tech text-sm font-semibold text-tertiary">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h2 className="font-heading text-lg font-bold tracking-tight text-on-surface">
+                {t(principle.title)}
+              </h2>
+              <p className="text-sm text-on-surface-variant leading-relaxed">
+                {t(principle.description)}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

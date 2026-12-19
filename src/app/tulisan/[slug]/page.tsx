@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { ArticleDetailClient } from "@/components/ArticleDetailClient";
 import { articlesData, getArticleBySlug } from "@/data/articles";
 import { portfolioData } from "@/data/portfolio";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamicParams = false;
 
@@ -20,11 +21,34 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) {
-    return { title: `Artikel Tidak Ditemukan — ${portfolioData.profile.name}` };
+    return { title: "Artikel Tidak Ditemukan" };
   }
   return {
-    title: `${article.title.id} — ${portfolioData.profile.name}`,
+    title: article.title.id,
     description: article.excerpt.id,
+    alternates: { canonical: `/tulisan/${slug}` },
+    openGraph: {
+      type: "article",
+      locale: "id_ID",
+      url: `/tulisan/${slug}`,
+      title: article.title.id,
+      description: article.excerpt.id,
+      publishedTime: article.datePublished,
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: article.title.id,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title.id,
+      description: article.excerpt.id,
+      images: ["/opengraph-image"],
+    },
   };
 }
 
@@ -40,8 +64,29 @@ export default async function ArticleDetailPage({
     notFound();
   }
 
+  const siteUrl = getSiteUrl();
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title.id,
+    description: article.excerpt.id,
+    datePublished: article.datePublished,
+    author: {
+      "@type": "Person",
+      name: portfolioData.profile.name,
+      url: siteUrl,
+    },
+    mainEntityOfPage: `${siteUrl}/tulisan/${slug}`,
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar isSubpage />
       <main
         id="main-content"

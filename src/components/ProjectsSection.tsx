@@ -1,10 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Gauge, TrendingUp, Zap } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
-import type { ProjectItem } from "@/types/portfolio";
+import type { LocalizedText, ProjectItem } from "@/types/portfolio";
 
 function ImpactIcon({ icon }: { icon: ProjectItem["impactIcon"] }) {
   switch (icon) {
@@ -15,6 +16,60 @@ function ImpactIcon({ icon }: { icon: ProjectItem["impactIcon"] }) {
     case "gauge":
       return <Gauge className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
   }
+}
+
+function ProjectVisual({
+  images,
+}: {
+  images: { src: string; alt: LocalizedText }[];
+}) {
+  const { t } = useLanguage();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = images[activeIndex] ?? images[0];
+
+  return (
+    <div>
+      <div className="overflow-hidden rounded-xl bg-surface-container-low border border-outline-variant/60 soft-shadow">
+        <div className="relative w-full aspect-[16/10]">
+          <Image
+            key={active.src}
+            src={active.src}
+            alt={t(active.alt)}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className={activeIndex === 0 ? "object-cover" : "object-contain p-3"}
+          />
+        </div>
+      </div>
+
+      {images.length > 1 && (
+        <div className="flex flex-wrap gap-2 mt-3">
+          {images.map((image, index) => (
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              aria-pressed={index === activeIndex}
+              aria-label={t(image.alt)}
+              className={`relative w-20 h-14 rounded-lg overflow-hidden border cursor-pointer transition-colors ${
+                index === activeIndex
+                  ? "border-primary ring-2 ring-primary/25"
+                  : "border-outline-variant hover:border-primary"
+              }`}
+            >
+              <Image
+                src={image.src}
+                alt=""
+                fill
+                sizes="80px"
+                className="object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function ProjectsSection() {
@@ -54,17 +109,12 @@ export function ProjectsSection() {
                 isReversed ? "order-1 lg:order-2" : ""
               }`}
             >
-              <div className="overflow-hidden rounded-xl bg-surface-container-low border border-outline-variant/60 soft-shadow">
-                <div className="relative w-full aspect-[16/10]">
-                  <Image
-                    src={project.image}
-                    alt={t(project.imageAlt)}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
+              <ProjectVisual
+                images={[
+                  { src: project.image, alt: project.imageAlt },
+                  ...(project.additionalImages ?? []),
+                ]}
+              />
             </div>
 
             {/* Case Study Details */}

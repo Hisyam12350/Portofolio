@@ -24,7 +24,7 @@ export function TechStackSection() {
       <div className="border-t border-outline-variant divide-y divide-outline-variant">
         {techStack.map((row) => (
           <div
-            key={row.number}
+            key={row.category.id}
             className="grid grid-cols-1 md:grid-cols-12 py-6 gap-4 items-center"
           >
             <div className="md:col-span-3 font-mono-tech text-sm font-medium text-on-surface-variant">

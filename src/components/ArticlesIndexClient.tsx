@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
 import { articlesData } from "@/data/articles";
-import type { ArticleItem } from "@/types/portfolio";
+import type { ArticleItem, LocalizedText } from "@/types/portfolio";
 
 type FilterKey = "all" | ArticleItem["categoryKey"];
 
@@ -19,12 +19,15 @@ export function ArticlesIndexClient() {
     document.title = `${ui.articlesPageTitle[lang]} — ${profile.name}`;
   }, [lang, profile.name, ui.articlesPageTitle]);
 
-  const categories: { key: FilterKey; label: { id: string; en: string } }[] = [
-    { key: "all", label: ui.sections.allCategories },
-    { key: "architecture", label: { id: "Arsitektur", en: "Architecture" } },
-    { key: "frontend", label: { id: "Frontend", en: "Frontend" } },
-    { key: "devops", label: { id: "DevOps", en: "DevOps" } },
-  ];
+  const categoryMap = new Map<FilterKey, LocalizedText>([
+    ["all", ui.sections.allCategories],
+  ]);
+  articlesData.forEach((article) => {
+    if (!categoryMap.has(article.categoryKey)) {
+      categoryMap.set(article.categoryKey, article.category);
+    }
+  });
+  const categories = Array.from(categoryMap, ([key, label]) => ({ key, label }));
 
   const filtered =
     filter === "all"

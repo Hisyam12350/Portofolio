@@ -28,10 +28,10 @@ export function Navbar({ isSubpage = false }: NavbarProps) {
 
   const prefix = isSubpage ? "/" : "";
   const navItems = [
+    { href: `${prefix}#tentang`, label: portfolioData.ui.nav.about },
     { href: `${prefix}#proyek`, label: portfolioData.ui.nav.projects },
     { href: `${prefix}#keahlian`, label: portfolioData.ui.nav.skills },
     { href: `${prefix}#pengalaman`, label: portfolioData.ui.nav.experience },
-    { href: `${prefix}#pencapaian`, label: portfolioData.ui.nav.achievements },
     { href: `${prefix}#tulisan`, label: portfolioData.ui.nav.writing },
     { href: `${prefix}#kontak`, label: portfolioData.ui.nav.contact },
   ];
@@ -127,7 +127,7 @@ export function Navbar({ isSubpage = false }: NavbarProps) {
           {/* Mobile Menu Button (< lg) */}
           <button
             type="button"
-            aria-controls="mobileMenu"
+            aria-controls={mobileOpen ? "mobileMenu" : undefined}
             aria-expanded={mobileOpen}
             aria-label={
               mobileOpen

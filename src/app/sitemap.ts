@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { articlesData } from "@/data/articles";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "http://localhost:3000";
+  const siteUrl = getSiteUrl();
 
   const articleEntries: MetadataRoute.Sitemap = articlesData.map((article) => ({
     url: `${siteUrl}/tulisan/${article.slug}`,
+    lastModified: new Date(article.datePublished),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
